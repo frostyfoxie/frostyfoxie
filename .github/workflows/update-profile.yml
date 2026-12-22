@@ -3,13 +3,13 @@ name: Update Profile SVG
 on:
   push:
     branches:
-      - main
+      - Final
     paths:
       - 'template.svg'
       - 'config.json'
       - 'icons/**'
       - 'scripts/**'
-  workflow_dispatch: # Allows manual run button in Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -29,8 +29,7 @@ jobs:
       - name: Generate Dynamic SVG
         env:
           GH_USERNAME: ${{ github.repository_owner }}
-          # Uses your PAT token if available (to access private repos/commits), otherwise falls back to GITHUB_TOKEN
-          GITHUB_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INSTAGRAM_HANDLE: ${{ vars.INSTAGRAM_HANDLE || 'your_instagram' }}
         run: |
           python scripts/update_svg.py
